@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#130e0b" />
+  <title>《绘画×西方服装×游戏化叙事：巴斯尔时期的舞会抉择》</title>
+  <meta name="description" content="《中西服装史》期末文化叙事数字作品（A3 绘画 × B2 西方服装 × C2 游戏化叙事）：以19世纪维多利亚沙龙油画为基底，通过巴斯尔时期女装换装与礼制抉择推进剧情。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 主题双开丝绒帷幕转场层 -->
+  <div class="curtain-stage" id="curtainStage" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-interlude">
+      <div class="interlude-card">
+        <div class="interlude-roman" id="interludeRoman">ACT I · 1883 LONDON</div>
+        <h2 class="interlude-title" id="interludeTitle">梅费尔宅邸 · 日间会客</h2>
+        <p class="interlude-sub" id="interludeSub">1883年5月18日 · 上午 11:00</p>
+        <div class="interlude-ornament"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部博物馆目录栏 -->
+  <header class="top-ribbon">
+    <div class="brand-lockup">
+      <div class="brand-monogram" aria-hidden="true">XIX</div>
+      <div class="brand-text">
+        <span class="brand-title"><span class="hide-xs">巴斯尔时期的</span>舞会抉择</span>
+        <span class="brand-sub">A3 绘画 × B2 西方服装 × C2 游戏化叙事</span>
+      </div>
+    </div>
+
+    <nav class="act-stepper" aria-label="叙事进程">
+      <span class="step-node is-active" data-step="cover"><span class="step-roman">序</span> 画框启封</span>
+      <span class="step-divider" aria-hidden="true">◆</span>
+      <span class="step-node" data-step="scene_1"><span class="step-roman">I</span> 日间会客</span>
+      <span class="step-divider" aria-hidden="true">◆</span>
+      <span class="step-node" data-step="scene_2"><span class="step-roman">II</span> 花园茶会</span>
+      <span class="step-divider" aria-hidden="true">◆</span>
+      <span class="step-node" data-step="scene_3"><span class="step-roman">III</span> 宫廷晚宴</span>
+      <span class="step-divider" aria-hidden="true">◆</span>
+      <span class="step-node" data-step="ending"><span class="step-roman">终</span> 画作定格</span>
+    </nav>
+
+    <div class="top-actions">
+      <span class="score-plaque" id="globalScorePill" title="三幕礼制考评累计星级">
+        <span class="hide-xs">礼制评星</span><span class="show-xs" aria-hidden="true">★</span> <strong id="globalScoreVal">0</strong>/9
+      </span>
+      <button type="button" class="btn-brass-plate" id="btnOpenPlate" title="查看19世纪时尚版画巴斯尔裙撑解剖图">
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M8 4h12v12M4 12l8 8"/></svg>
+        <span><span class="hide-xs">结构</span>版画</span>
+      </button>
+      <button type="button" class="btn-brass-plate" id="btnOpenCompendium" title="查阅巴斯尔时期全部服饰史考据">
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        <span><span class="hide-xs">服饰</span>图鉴</span>
+      </button>
+      <button type="button" class="btn-brass-plate" id="btnToggleAudio" aria-pressed="false" title="开启或静音维多利亚沙龙音乐与音效">
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <span id="audioBtnLabel">音乐关</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 视图一：起·开篇封面（19世纪沙龙油画基底） ==================== -->
+    <section id="viewCover" class="view-screen is-active" aria-label="开篇沙龙油画与引言">
+      <div class="cover-shell">
+        <div class="museum-frame-outer">
+          <div class="museum-frame-inner" id="coverPaintingStage">
+            <!-- 四角黄铜角花 -->
+            <svg class="frame-corner tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 23V1h22M5 17V5h12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            <svg class="frame-corner tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 23V1h22M5 17V5h12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            <svg class="frame-corner bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 23V1h22M5 17V5h12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            <svg class="frame-corner br" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 23V1h22M5 17V5h12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+
+            <!-- 油画主画面容器（桌面铺满16:9，手机独立16:10顶部展画避免遮挡与错位） -->
+            <div class="cover-painting-canvas" id="coverPaintingCanvas">
+              <img
+                src="assets/images/cover_salon_painting.jpg"
+                alt="19世纪80年代伦敦维多利亚沙龙舞会油画，画中多位贵妇身着巴斯尔后翘长裙，前景少女手持火漆请柬"
+                class="cover-painting-img"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <div class="cover-vignette" aria-hidden="true"></div>
+              <div class="canvas-varnish-glint" aria-hidden="true"></div>
+
+              <!-- 油画交互热点由 JS 动态渲染 -->
+              <div id="coverHotspotsContainer"></div>
+            </div>
+
+            <!-- 左侧展墙铭牌与火漆请柬按钮 -->
+            <div class="cover-plaque">
+              <div class="catalog-plate-row">
+                <span class="catalog-plate">CAT. A3B2C2</span>
+                <span class="catalog-plate">LONDON · MAY 1883</span>
+              </div>
+
+              <div class="cover-main-copy">
+                <p class="cover-rule-kicker">THE BUSTLE ERA · 1870–1889</p>
+                <h1 class="cover-title">巴斯尔时期的<br />舞会抉择</h1>
+                <p class="cover-lead">
+                  一幅 19 世纪晚期沙龙舞会油画在烛火中缓缓苏醒。你成为画中初入社交季的 18 岁贵族少女克拉拉，手握火漆请柬，即将在<strong>日间会客、花园茶会与宫廷晚宴</strong>三场礼仪考验中亲手搭配巴斯尔服饰——以真实的服装史规范，书写你在画框内外的命运。
+                </p>
+                <div class="cover-cta-row">
+                  <button type="button" class="btn-royal-seal" id="btnStartStory">
+                    <span class="wax-seal-emblem" aria-hidden="true">C</span>
+                    <span>启封火漆请柬 · 步入画中</span>
+                  </button>
+                  <button type="button" class="btn-gallery-outline" id="btnCoverPlate">
+                    <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M8 4h12v12M4 12l8 8"/></svg>
+                    鉴赏结构版画
+                  </button>
+                </div>
+              </div>
+
+              <div class="cover-museum-caption">
+                绘画基底参考：詹姆斯·蒂索（James Tissot）《太早了》（1873）、《舞会》（约1878）等 19 世纪沙龙风俗画 · 点击画中黄铜菱形标点可解读服饰密码
+              </div>
+            </div>
+
+            <!-- 博物馆展签浮卡 -->
+            <aside class="hotspot-card" id="coverHotspotCard" aria-live="polite">
+              <div class="hotspot-card-tag" id="hotspotTag">EXHIBIT GUIDE · 点击画中黄铜菱形标点</div>
+              <h2 class="hotspot-card-title" id="hotspotTitle">19 世纪沙龙油画中的巴斯尔服饰密码</h2>
+              <p class="hotspot-card-desc" id="hotspotDesc">
+                请点击油画上的三处黄铜标点（I–III），逐一鉴赏巴斯尔后翘裙撑、晚宴过肘白手套规范与初登场少女手中火漆请柬的叙事线索。
+              </p>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 三大策展维度条 -->
+        <div class="cover-info-strip">
+          <article class="info-pillar">
+            <div class="info-pillar-code">DIMENSION A3 · 绘画叙事基底</div>
+            <h3>从 19 世纪沙龙油画出发</h3>
+            <p>取材自詹姆斯·蒂索与维多利亚沙龙肖像的光影、礼制与女性侧影，以“画中少女初入社交季”串联起承转合的成长脉络。</p>
+          </article>
+          <article class="info-pillar">
+            <div class="info-pillar-code">DIMENSION B2 · 西方服装考据</div>
+            <h3>1870s–1880s 巴斯尔真形制</h3>
+            <p>严守鲸骨紧身胸衣、臀后隆起巴斯尔裙撑、前短后拖裙摆，以及日间会客、花园茶会与宫廷晚宴三类历史着装法典。</p>
+          </article>
+          <article class="info-pillar">
+            <div class="info-pillar-code">DIMENSION C2 · 游戏化交互体验</div>
+            <h3>五维换装 × 对比拉帘 × 放大镜检视</h3>
+            <p>拖动黄铜对比拉帘实时透视裙装之下的紧身胸衣与裙撑结构，启闭 2.2 倍织物放大镜与解剖透视镜，沉浸体悟服饰礼制。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图二：承·三幕换装与场景叙事 ==================== -->
+    <section id="viewStage" class="view-screen" aria-label="场景换装与剧情推进">
+      <div class="stage-shell">
+        <!-- 左栏：古典油画画架与深度交互展示台 -->
+        <div class="portrait-stage-card" id="portraitStageCard">
+          <div class="stage-backdrop-wrap" id="stageBackdrop">
+            <div class="stage-backdrop-inner">
+              <div class="stage-showcase-layout">
+                <div class="stage-top-bar">
+                  <span class="scene-time-plaque" id="stageTimeBadge">1883年5月18日 · 上午 11:00</span>
+                  <div class="easel-tool-group">
+                    <button type="button" class="btn-easel-tool" id="btnToggleSplit" aria-pressed="false" title="拖动黄铜拉帘，实时对比成衣礼服与底层紧身胸衣/巴斯尔衬裙骨架">
+                      <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
+                      骨架对比帘
+                    </button>
+                    <button type="button" class="btn-easel-tool" id="btnToggleLoupe" aria-pressed="false" title="在油画上移动光标或指尖滑动，使用2.2倍复古黄铜放大镜细察织物与蕾丝笔触">
+                      <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+                      织物放大镜
+                    </button>
+                    <button type="button" class="btn-easel-tool" id="btnToggleXray" aria-pressed="false" title="叠加显示巴斯尔时期四大核心服饰解剖标注">
+                      <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+                      结构透视
+                    </button>
+                    <button type="button" class="btn-easel-tool btn-mobile-expand" id="btnMobileExpand" aria-pressed="false" title="在手机端切换立绘大图赏析与紧凑试衣视图">
+                      <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      <span id="mobileExpandLabel">大图赏画</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 鎏金画框与实时换装立绘 -->
+                <div class="portrait-easel" id="portraitEasel">
+                  <div class="portrait-canvas-box" id="portraitCanvasBox">
+                    <!-- 四角纤细黄铜角花 -->
+                    <svg class="frame-corner tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V2h16" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                    <svg class="frame-corner tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V2h16" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                    <svg class="frame-corner bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V2h16" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                    <svg class="frame-corner br" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V2h16" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+
+                    <!-- 主成衣油画立绘 -->
+                    <img
+                      id="portraitImage"
+                      src="assets/images/char_morning_correct.jpg"
+                      alt="克拉拉当前巴斯尔时期服饰油画立绘"
+                      class="portrait-img"
+                      decoding="async"
+                    />
+
+                    <!-- 底层紧身胸衣与巴斯尔衬裙对照层（拖拽对比拉帘时显现） -->
+                    <div class="foundation-reveal-layer" id="foundationRevealLayer" aria-hidden="true">
+                      <img src="assets/images/char_base_corset.jpg" alt="1883年鲸骨紧身胸衣与巴斯尔衬裙原型" loading="lazy" fetchpriority="low" decoding="async" />
+                    </div>
+                    <span class="foundation-tag-left" aria-hidden="true">底层 · 紧身胸衣与巴斯尔衬裙</span>
+                    <span class="foundation-tag-right" aria-hidden="true">表层 · 当前搭配成衣</span>
+
+                    <!-- 可拖拽黄铜垂直对比拉杆 -->
+                    <div class="split-handle" id="splitHandle" role="slider" tabindex="0" aria-label="拖动对比衬裙骨架与当前成衣" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
+                      <div class="split-line"></div>
+                      <div class="split-knob"><span aria-hidden="true">↔</span></div>
+                    </div>
+
+                    <!-- 面料光泽釉层 + 织物暗纹面纱 + 烛光清漆反光 + 裁缝粉笔高亮 + 换装丝绸扫光 -->
+                    <div class="portrait-fabric-glaze" id="portraitFabricGlaze" aria-hidden="true"></div>
+                    <div class="portrait-pattern-veil" id="portraitPatternVeil" aria-hidden="true"></div>
+                    <div class="canvas-varnish-glint" aria-hidden="true"></div>
+                    <svg class="tailor-chalk-layer" id="tailorChalkLayer" viewBox="0 0 100 133" preserveAspectRatio="none" aria-hidden="true"></svg>
+                    <div class="silk-shimmer-sweep" id="silkShimmerSweep" aria-hidden="true"></div>
+                    <div class="fitting-toast" id="fittingToast" aria-live="polite"></div>
+
+                    <!-- 2.2x 复古黄铜放大镜 -->
+                    <div class="brass-loupe" id="brassLoupe" aria-hidden="true"></div>
+
+                    <!-- 左上角织物样布铭牌 -->
+                    <div class="portrait-swatch-plaque" id="portraitSwatchBadge">
+                      <span class="swatch-square swatch-damask" id="liveSwatchCircle" aria-hidden="true"></span>
+                      <span class="swatch-label" id="liveSwatchLabel">素雅古典暗纹提花锦缎</span>
+                    </div>
+
+                    <!-- 巴斯尔结构透视标注层 -->
+                    <div class="xray-layer" id="xrayLayer" aria-hidden="true">
+                      <svg class="xray-svg-guides" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line x1="47" y1="40" x2="25" y2="37" stroke="#e4c686" stroke-width="0.45" stroke-dasharray="1.4 1.2" />
+                        <line x1="65" y1="53" x2="76" y2="50" stroke="#e4c686" stroke-width="0.45" stroke-dasharray="1.4 1.2" />
+                        <line x1="62" y1="67" x2="75" y2="66" stroke="#e4c686" stroke-width="0.45" stroke-dasharray="1.4 1.2" />
+                        <line x1="48" y1="86" x2="28" y2="78" stroke="#e4c686" stroke-width="0.45" stroke-dasharray="1.4 1.2" />
+                      </svg>
+                      <div id="xrayPinsContainer"></div>
+                    </div>
+
+                    <!-- 底部画作造型铜牌铭文 -->
+                    <div class="portrait-caption-ribbon">
+                      <span class="portrait-caption-text" id="portraitCaption">巴斯尔日间会客装</span>
+                      <div class="acc-tag-group" id="liveAccPills"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 交互提示 / 透视详情信笺条 -->
+              <div class="xray-detail-bar" id="xrayDetailBar" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- 量体尺规与五件套记录栏 -->
+          <div class="silhouette-metrics">
+            <div class="metric-row">
+              <span class="metric-label">巴斯尔臀撑后翘尺规</span>
+              <div class="metric-ruler-track" aria-hidden="true">
+                <div class="metric-ruler-fill" id="bustleMeterFill" style="width: 72%;"></div>
+              </div>
+              <strong style="color: var(--brass-bright);" id="bustleMeterText">72% · 适度挺括</strong>
+            </div>
+
+            <div class="equipped-ledger" id="equippedSummaryGrid" aria-label="当前五维已试穿清单"></div>
+          </div>
+        </div>
+
+        <!-- 右栏：维多利亚信笺剧情栏与五维古籍衣橱 -->
+        <div class="wardrobe-column">
+          <article class="story-card">
+            <div class="story-header">
+              <div>
+                <span class="story-act-folio" id="storyActTag">第一幕 · 晨光叩门</span>
+                <h2 class="story-scene-title" id="storySceneTitle">梅费尔宅邸 · 日间会客</h2>
+              </div>
+              <span class="story-npc-role" id="storyNpcRole">伦敦社交季礼仪导师</span>
+            </div>
+            <p class="story-npc-line">
+              <span class="story-npc-name" id="storyNpcName">温德米尔夫人：</span>
+              <span id="storyIntroDialogue"></span>
+            </p>
+            <div class="story-mission-box" id="storyMissionBrief"></div>
+          </article>
+
+          <section class="wardrobe-panel" aria-label="巴斯尔时期五维衣橱">
+            <div class="wardrobe-tabs" role="tablist" aria-label="服装部件分类" id="wardrobeTabs"></div>
+
+            <div class="wardrobe-hint-row">
+              <span id="activeCategoryHint">请选择符合当前时辰与场景礼制的部件</span>
+              <span style="color: var(--brass-bright);">点选样布卡片即可实时试穿与查考</span>
+            </div>
+
+            <div class="option-grid" id="wardrobeOptionsGrid" role="tabpanel"></div>
+
+            <!-- 单品服饰史微注解 -->
+            <div class="micro-knowledge-box" id="microKnowledgeBox" aria-live="polite"></div>
+
+            <div class="stage-action-footer">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-brass-plate" id="btnResetOutfit">
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  还原初始衣着
+                </button>
+                <button type="button" class="btn-brass-plate" id="btnStagePlate">
+                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M8 4h12v12M4 12l8 8"/></svg>
+                  对照裙撑版画
+                </button>
+              </div>
+              <button type="button" class="btn-royal-seal" id="btnSubmitOutfit">
+                <span class="wax-seal-emblem" aria-hidden="true">✓</span>
+                <span>赴约入画 · 呈请礼仪检视</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图三：合·结局展示与文化总结 ==================== -->
+    <section id="viewEnding" class="view-screen" aria-label="结局展示与巴斯尔文化特征总结">
+      <div class="ending-shell">
+        <div class="ending-hero">
+          <span class="ending-badge" id="endingBadge">至臻结局</span>
+          <h1 class="ending-title" id="endingTitle">《烛影巴斯尔》</h1>
+          <div class="ending-score-line" id="endingScoreLine">三幕礼制总评：9 / 9 ★</div>
+          <p class="ending-summary" id="endingSummary"></p>
+          <div class="ending-insight" id="endingInsight"></div>
+        </div>
+
+        <h2 class="gallery-section-title">三幕画廊回顾 · 克拉拉的社交季巴斯尔造型志</h2>
+        <div class="ending-triptych" id="endingTriptych"></div>
+
+        <h2 class="gallery-section-title">巴斯尔时期（1870s–1880s）服饰文化特征总结</h2>
+        <div class="culture-cards-grid" id="cultureCardsGrid"></div>
+
+        <div class="ending-actions">
+          <button type="button" class="btn-royal-seal" id="btnReplayGame">
+            <span class="wax-seal-emblem" aria-hidden="true">↺</span>
+            <span>重返油画开篇 · 探索其他分支</span>
+          </button>
+          <button type="button" class="btn-gallery-outline" id="btnEndingCompendium">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+            查阅巴斯尔服饰史全览图鉴
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 原生 <dialog> 1：转·礼制判定与服饰史注解弹窗 ==================== -->
+  <dialog id="evalDialog" closedby="any" aria-labelledby="evalDialogTitle">
+    <div class="dialog-head">
+      <h1 id="evalDialogTitle">礼仪检视结果与服饰史考据</h1>
+      <button type="button" class="dialog-close-btn" data-close-dialog="evalDialog" aria-label="关闭弹窗">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="eval-banner">
+        <span class="eval-grade-plate" id="evalGradePill">典范合礼</span>
+        <span class="eval-stars" id="evalStars" aria-label="礼制星级">★★★</span>
+      </div>
+      <h2 class="eval-headline" id="evalHeadline"></h2>
+      <p class="eval-story" id="evalStory"></p>
+
+      <div>
+        <div style="font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;letter-spacing:0.05em;">
+          五维服饰礼制逐项核验：
+        </div>
+        <div class="eval-breakdown-list" id="evalBreakdownList"></div>
+      </div>
+
+      <section class="knowledge-callout">
+        <h3 id="evalKnowledgeTitle">服饰史知识点讲解</h3>
+        <p id="evalKnowledgeBody"></p>
+        <p class="museum-ref" id="evalMuseumNote"></p>
+      </section>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn-dialog-secondary" id="btnRetryScene">返回本幕重新搭配</button>
+      <button type="button" class="btn-royal-seal" id="btnAdvanceScene" autofocus>
+        <span>前往下一幕 →</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ==================== 原生 <dialog> 2：1880s 巴斯尔结构版画解剖弹窗 ==================== -->
+  <dialog id="plateDialog" closedby="any" aria-labelledby="plateDialogTitle">
+    <div class="dialog-head">
+      <h1 id="plateDialogTitle">巴斯尔时期（1870s–1880s）核心服饰结构考据</h1>
+      <button type="button" class="dialog-close-btn" data-close-dialog="plateDialog" aria-label="关闭弹窗">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="plate-modal-grid">
+        <div class="plate-frame">
+          <img
+            src="assets/images/plate_bustle_anatomy.jpg"
+            alt="19世纪巴黎时尚版画风格巴斯尔裙撑、紧身胸衣与着装侧影解剖插画"
+            loading="lazy"
+            fetchpriority="low"
+            decoding="async"
+          />
+        </div>
+        <div class="plate-notes-list" id="plateNotesList"></div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn-royal-seal" data-close-dialog="plateDialog" autofocus>关闭结构图鉴</button>
+    </div>
+  </dialog>
+
+  <!-- ==================== 原生 <dialog> 3：巴斯尔服饰史全览图鉴弹窗 ==================== -->
+  <dialog id="compendiumDialog" closedby="any" aria-labelledby="compendiumDialogTitle">
+    <div class="dialog-head">
+      <h1 id="compendiumDialogTitle">巴斯尔时期服饰素材库与绘画基底考据</h1>
+      <button type="button" class="dialog-close-btn" data-close-dialog="compendiumDialog" aria-label="关闭弹窗">✕</button>
+    </div>
+    <div class="dialog-body" id="compendiumBody"></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn-royal-seal" data-close-dialog="compendiumDialog" autofocus>返回画展</button>
+    </div>
+  </dialog>
+
+  <!-- 离线 19 世纪维多利亚沙龙圆舞曲背景音乐（按需加载，点击入画或开启音乐立即播发） -->
+  <audio id="salonBgm" src="assets/audio/salon_waltz.mp3" loop preload="none" playsinline></audio>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
